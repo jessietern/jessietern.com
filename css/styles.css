@@ -274,7 +274,7 @@ button:disabled {
   margin: 0; padding: 12px; border: 1px solid color-mix(in srgb, var(--color-brass) 60%, transparent);
   max-width: 460px; justify-self: center; width: 100%;
 }
-.portrait img { width: 100%; height: auto; filter: contrast(1.02); }
+.portrait img { width: 100%; height: auto; }
 .about h2 { margin-bottom: 1.5rem; }
 .about .ornament { margin: 0 0 2rem; }
 .about__body p { color: var(--color-text); }
