@@ -259,6 +259,11 @@ button:disabled {
   margin-bottom: 1.25rem; box-shadow: 0 20px 40px -18px rgba(0,0,0,.9);
 }
 .series-item__cover img { width: 100%; height: 100%; object-fit: cover; }
+/* Forthcoming books: remove this class from a cover in index.html to reveal it.
+   Blur is 3% of the cover width, so it looks the same on phones and desktops.
+   The slight scale hides the soft edge a blur leaves around the image. */
+.series-item__cover--blurred { container-type: inline-size; }
+.series-item__cover--blurred img { filter: blur(3cqw); transform: scale(1.08); }
 
 .series-item h3 { font-size: clamp(24px, 2.2vw, 30px); }
 .series-item .label { margin: .35rem 0 0; font-size: .75rem; }
