@@ -172,8 +172,9 @@ button:disabled {
 @media (max-width: 640px) {
   .site-header { position: static; }
   .site-header .container { flex-direction: column; gap: .25rem; padding-top: 14px; padding-bottom: 4px; min-height: 0; }
-  .site-nav ul { gap: 1.25rem; }
-  .site-nav a { letter-spacing: .08em; }
+  .site-nav ul { gap: 0 .9rem; flex-wrap: wrap; justify-content: center; }
+  .site-nav a { letter-spacing: .05em; white-space: nowrap; }
+  .site-nav li:has(> .icon-link) { display: none; } /* social links stay in the sections and footer */
   html { scroll-padding-top: 16px; }
 }
 
@@ -272,9 +273,25 @@ button:disabled {
 @media (max-width: 900px) { .series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 420px) { .series-grid { gap: 20px 16px; } .series-item h3 { font-size: 22px; } }
 
+/* ---------- Watch (YouTube) ---------- */
+
+.watch { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 80px); align-items: center; }
+.watch__frame { padding: 12px; border: 1px solid color-mix(in srgb, var(--color-brass) 60%, transparent); }
+.watch__screen {
+  aspect-ratio: 16 / 9; padding: 1rem; background: var(--color-bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+}
+.watch__screen .label { margin-bottom: .5rem; }
+.watch__screen .ornament { width: 180px; max-width: 70%; margin-top: 1.25rem; }
+.watch__soon { margin: 0; font: italic 500 clamp(26px, 3vw, 38px)/1.2 var(--font-heading); color: var(--color-gold); }
+.watch__text .ornament { margin: 1.5rem 0 1.75rem; }
+.watch__text .button-primary { margin-top: .75rem; }
+
+@media (max-width: 860px) { .watch { grid-template-columns: 1fr; } }
+
 /* ---------- About ---------- */
 
-.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 96px); align-items: center; }
+.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 96px); align-items: start; }
 .portrait {
   margin: 0; padding: 12px; border: 1px solid color-mix(in srgb, var(--color-brass) 60%, transparent);
   max-width: 460px; justify-self: center; width: 100%;
